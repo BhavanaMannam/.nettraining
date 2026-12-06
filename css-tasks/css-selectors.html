@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Information</title>
+
+    <style>
+        /* 1. Universal Selector */
+        * {
+            font-family: Arial;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f2f5f8;
+            margin: 20px;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #444;
+        }
+
+        /* 3. ID Selector */
+        #heading {
+            background-color: navy;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* 4. Class Selector */
+        .box {
+            background-color: white;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        /* 5. Grouping Selector */
+        h2, h3 {
+            color: navy;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            line-height: 1.5;
+        }
+
+        /* 7. Child Selector */
+        .course-box > p {
+            color: green;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            font-style: italic;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            letter-spacing: 1px;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid navy;
+        }
+
+        /* 11. Pseudo-classes */
+        button:hover {
+            background-color: green;
+            color: white;
+        }
+
+        input:focus {
+            background-color: lightyellow;
+        }
+
+        li:first-child {
+            color: green;
+        }
+
+        li:last-child {
+            color: red;
+        }
+
+        li:nth-child(2) {
+            background-color: lightblue;
+        }
+
+        /* 12. Pseudo-elements */
+        .description::first-letter {
+            color: red;
+            font-size: 25px;
+        }
+
+        .intro::first-line {
+            font-weight: bold;
+        }
+
+        .course-title::before {
+            content: "★ ";
+        }
+
+        .course-title::after {
+            content: " ✓";
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">Course Information</h1>
+
+    <!-- Course Description -->
+    <div class="box">
+        <h2>About Our Courses</h2>
+        <p class="intro">Welcome to our course portal.</p>
+        <p>Choose a course and improve your technical skills.</p>
+    </div>
+
+    <!-- Course List -->
+    <div class="box">
+        <h2>Available Courses</h2>
+
+        <div class="course-box">
+            <h3 class="course-title">HTML and CSS</h3>
+            <p class="description">Learn website design and styling.</p>
+
+            <h3 class="course-title">Java Programming</h3>
+            <p>Learn basic Java programming concepts.</p>
+
+            <h3 class="course-title">Python Programming</h3>
+            <p>Learn Python and its applications.</p>
+        </div>
+
+        <h2>Course List</h2>
+        <ul>
+            <li>Web Development</li>
+            <li>Java Programming</li>
+            <li>Python Programming</li>
+            <li>Database Management</li>
+        </ul>
+    </div>
+
+    <!-- Student Details -->
+    <div class="box">
+        <h2>Student Details</h2>
+        <p>Name: Bhavana Mannam</p>
+        <p>Department: AI & Data Science</p>
+        <p>College: Seshadri Rao Engineering College</p>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="box">
+        <h2>Course Registration</h2>
+
+        <form>
+            <p>Student Name:</p>
+            <input type="text" placeholder="Enter your name">
+
+            <p>Email:</p>
+            <input type="email" placeholder="Enter your email">
+
+            <p>Select Course:</p>
+            <select>
+                <option>HTML and CSS</option>
+                <option>Java</option>
+                <option>Python</option>
+            </select>
+
+            <br><br>
+            <button type="submit">Register</button>
+            <button type="reset">Reset</button>
+        </form>
+    </div>
+
+    <!-- Useful Links -->
+    <div class="box">
+        <h2>Useful Links</h2>
+        <p>
+            <a href="https://www.w3schools.com/" target="_blank">
+                W3Schools
+            </a>
+        </p>
+        <p>
+            <a href="https://developer.mozilla.org/" target="_blank">
+                MDN Web Docs
+            </a>
+        </p>
+    </div>
+
+</body>
+</html>
