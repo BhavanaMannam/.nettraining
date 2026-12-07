@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavana | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #222;
+        }
+
+        header {
+            background-color: #172554;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .home {
+            min-height: 400px;
+            padding: 100px 10%;
+            background-color: #e0f2fe;
+        }
+
+        .home h1 {
+            font-size: 45px;
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .home h3 {
+            color: #0284c7;
+            margin-bottom: 15px;
+        }
+
+        .home p {
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #172554;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 60px 10%;
+        }
+
+        section h2 {
+            color: #172554;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        .about p {
+            text-align: center;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: auto;
+        }
+        .project-btn {
+    display: inline-block;
+    background-color: #172554;
+    color: white;
+    padding: 10px 18px;
+    margin-top: 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.project-btn:hover {
+    background-color: #0284c7;
+}
+
+        .skills, .projects, .internships {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .card h3 {
+            color: #0284c7;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        .education {
+            background-color: #e0f2fe;
+            text-align: center;
+            line-height: 2;
+        }
+
+        .contact {
+            text-align: center;
+            background-color: #172554;
+            color: white;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact a {
+            color: #38bdf8;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .home h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bhavana.</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="home" id="home">
+        <h3>Hello, I'm</h3>
+        <h1>Bhavana Mannam</h1>
+        <h3>AI & Data Science Graduate</h3>
+
+        <p>
+            I am passionate about technology, web development and
+            artificial intelligence. I enjoy learning new technologies,
+            building projects and communicating ideas confidently.
+        </p>
+
+        <a href="#about" class="btn">Explore My Portfolio</a>
+        <a href="resume.pdf" class="btn" target="_blank">
+    View Resume
+</a>
+    </div>
+
+    <section class="about" id="about">
+        <h2>About Me</h2>
+
+        <p>
+            I am a B.Tech graduate in Artificial Intelligence and
+            Data Science from Seshadri Rao Gudlavalleru Engineering College.
+            I am interested in software development, problem solving
+            and exploring new technologies. I am a quick learner,
+            good communicator and enthusiastic about developing
+            my technical skills.
+        </p>
+    </section>
+
+    <section class="education">
+        <h2>Education</h2>
+
+        <h3>B.Tech - Artificial Intelligence & Data Science</h3>
+        <p>Seshadri Rao Gudlavalleru Engineering College</p>
+        <p>CGPA: 8.93</p>
+
+        <br>
+
+        <h3>Intermediate</h3>
+        <p>Sri Chaitanya Junior College</p>
+        <p>Percentage: 96.2%</p>
+
+        <br>
+
+        <h3>SSC</h3>
+        <p>Sri Chaitanya School</p>
+        <p>GPA: 10.0</p>
+    </section>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+
+        <div class="skills">
+            <div class="card">
+                <h3>Programming</h3>
+                <p>Python, C, Java</p>
+            </div>
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>HTML, CSS, JavaScript, React.js</p>
+            </div>
+
+            <div class="card">
+                <h3>Database</h3>
+                <p>MySQL, MongoDB</p>
+            </div>
+
+            <div class="card">
+                <h3>Tools</h3>
+                <p>Git, GitHub, VS Code</p>
+            </div>
+        </div>
+    </section>
+<section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="projects">
+
+        <div class="card">
+            <h3>Food Redistribution System</h3>
+
+            <p>
+                A platform connecting businesses with NGOs
+                to manage surplus food, track inventory and
+                reduce food waste.
+            </p>
+
+            <a href="https://github.com/BhavanaMannam/Food-Redistribution-System"
+               target="_blank" class="project-btn">
+                View on GitHub
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Trust Hire</h3>
+
+            <p>
+                A location-based job platform that helps
+                people discover nearby job opportunities
+                and allows businesses to post vacancies.
+            </p>
+
+            <a href="https://github.com/BhavanaMannam/trust-hire-connect"
+               target="_blank" class="project-btn">
+                View on GitHub
+            </a>
+        </div>
+
+    </div>
+</section>
+
+    <section id="internships">
+        <h2>Internship Experience</h2>
+
+        <div class="internships">
+            <div class="card">
+                <h3>AI Intern</h3>
+                <p>BIST Technologies Pvt. Ltd.</p>
+            </div>
+
+            <div class="card">
+                <h3>MERN Stack Intern</h3>
+                <p>SPARK AI EDU Solutions</p>
+            </div>
+
+            <div class="card">
+                <h3>Web Development Intern</h3>
+                <p>ADVERK Technologies</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Me</h2>
+
+        <p>Let's connect and explore opportunities together!</p>
+
+        <br>
+
+        <a href="mailto:mannambhavana313@gmail.com">Email</a>
+
+        <a href="https://www.linkedin.com/in/bhavana-mannam-78ba66348/"
+           target="_blank">LinkedIn</a>
+
+        <a href="https://github.com/BhavanaMannam"
+           target="_blank">GitHub</a>
+    </section>
+
+    <footer>
+        <p>© 2026 Bhavana Mannam | Personal Portfolio</p>
+    </footer>
+
+</body>
+</html>
