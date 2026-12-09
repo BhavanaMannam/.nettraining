@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>.NET Full Stack Course</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.5;
+            color: #4a5568;
+            margin: 8px 0;
+        }
+
+        #main-title {
+            color: #1a202c;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 20px 0;
+        }
+
+        h1,h2 {
+            margin-top: 0;
+        }
+
+        .container p {
+            font-size: 15px;
+        }
+
+        .container>p {
+            color: #2c5282;
+        }
+
+        h2+p {
+            font-weight: bold;
+            color: #512bd4;
+        }
+
+        h2~p {
+            margin-bottom: 12px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            margin: 6px auto;
+            width: 82%;
+            border-radius: 6px;
+        }
+
+        ul li:first-child {
+            border-left: 4px solid #e44d26;
+            font-weight: bold;
+        }
+
+        ul li:nth-child(even) {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+        }
+
+        ul li:nth-child(3) {
+            background: #fffbeb;
+            border-left: 4px solid #69f50b;
+        }
+        ul li:last-child {
+            border-left: 4px solid #512bd4;
+            color: #512bd4;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 80%;
+            max-width: 300px;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input:focus {
+            background: #f3f0ff;
+            outline: none;
+            border-color: #512bd4;
+        }
+
+        button {
+            padding: 10px 26px;
+            background: #512bd4;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #3b1fa3;
+            cursor: pointer;
+            color: #76bdd3;
+            box-shadow: 0 0 10px #76bdd3;
+        }
+
+        a {
+            color: #512bd4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration:underline;
+            color: #e53e3e;
+        }
+    
+
+        .intro::first-letter {
+            font-size: 24px;
+            font-weight: bold;
+            color: #512bd4;
+        }
+
+        .intro::first-line {
+            font-style: italic;
+        }
+
+        h2::before {
+            content: "⭐" ;
+            color: #230788;
+        }
+
+        .note::after {
+            content: " *";
+            color: #e53e3e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 id="main-title">.NET Full Stack Development</h1>
+        <p class="intro">Master end-to-end web development with modern frontend tools and enterprise backend
+            technologies.</p>
+        <p>Hands-on training with real-world full stack projects.</p>
+        <span>
+            <p>Duration: 4 Weeks | Offline in Classroom</p>
+        </span>
+
+        <hr class="divider">
+
+        <h2>Course Modules</h2>
+        <ul>
+            <li>HTML5 & CSS3 Responsive Design</li>
+            <li>JavaScript</li>
+            <li>Angular Frontend Framework</li>
+            <li>C#, ASP.NET Core & Web APIs</li>
+            <li>MySQL Server </li>
+        </ul>
+        <p>Check the full syllabus on our <a href="#">Course Portal</a></p>
+        <hr class="divider">
+        <h2>Student Registration</h2>
+        <p class="note">Enter your details to enroll</p>
+        <form>
+            <input type="text" placeholder="Student Name"><br><br>
+            <input type="text" placeholder="Roll Number / Email"><br><br>
+            <button type="submit">Enroll Now</button>
+        </form>
+    </div>
+</body>
+</html>
