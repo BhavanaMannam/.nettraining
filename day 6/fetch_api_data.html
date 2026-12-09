@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Store</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #dfb749;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #111827;
+    color: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* Hero Section */
+
+.hero {
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 17px;
+}
+
+/* Search Section */
+
+.search-section {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 35px 7% 10px;
+}
+
+.search-section input,
+.search-section select {
+    padding: 13px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-section input {
+    width: 350px;
+}
+
+.search-section input:focus,
+.search-section select:focus {
+    border-color: #ace807;
+}
+
+/* Heading */
+
+.heading {
+    text-align: center;
+    padding: 30px 15px 15px;
+}
+
+.heading h2 {
+    font-size: 30px;
+    color: #c79b3d;
+}
+
+.heading p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* Product Grid */
+
+#products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 30px 7% 60px;
+}
+
+/* Product Card */
+
+.product-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+.image-box {
+    height: 230px;
+    background: #f8fafc;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.08);
+}
+
+.text-container {
+    padding: 20px;
+}
+
+.category {
+    display: inline-block;
+    background: #dbeafe;
+    color: #e0a629;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    text-transform: capitalize;
+    margin-bottom: 12px;
+}
+
+.title {
+    font-size: 17px;
+    color: #b19a34;
+    margin-bottom: 10px;
+    min-height: 42px;
+}
+
+.description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 62px;
+}
+
+.rating {
+    color: #f59e0b;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.price-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.price {
+    color: #059669;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.discount {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.brand {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.buy-button {
+    width: 100%;
+    padding: 12px;
+    background: #172554;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buy-button:hover {
+    background: #d49d5a;
+}
+
+/* Loading and Empty Message */
+
+#status {
+    text-align: center;
+    color: #64748b;
+    padding: 30px;
+    grid-column: 1 / -1;
+}
+
+#empty {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: #a74949;
+    grid-column: 1 / -1;
+}
+
+/* Footer */
+
+footer {
+    background: #111827;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media(max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .search-section input {
+        width: 100%;
+    }
+
+    #products {
+        padding: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+    <div class="logo">PREMIUM STORE.</div>
+
+    <div>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#footer">Contact</a>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <h1>Discover Your Perfect Products</h1>
+
+    <p>
+        Explore our exclusive collection of quality products
+        at amazing prices.
+    </p>
+
+</section>
+
+
+<!-- Search and Filter -->
+
+<div class="search-section">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search products..."
+    >
+
+    <select id="category">
+        <option value="">All Categories</option>
+    </select>
+
+</div>
+
+
+<!-- Product Heading -->
+
+<div class="heading">
+
+    <h2>Explore Our Products</h2>
+
+    <p>Find your favorite products from our collection</p>
+
+</div>
+
+
+<!-- Product Display -->
+
+<div id="products">
+    <p id="status">Loading products...</p>
+</div>
+
+<div id="empty">
+    <h2>No Products Found!</h2>
+    <p>Try another product name or category.</p>
+</div>
+
+
+<!-- Footer -->
+
+<footer id="footer">
+    <p>© 2026 Premium Store | All Rights Reserved</p>
+</footer>
+
+
+<script>
+
+const body = document.getElementById("products");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+
+let allProducts = [];
+
+
+// Fetch Products from API
+
+fetch("https://dummyjson.com/products?limit=100")
+
+.then(response => {
+    if (!response.ok) {
+        throw new Error("Unable to fetch products");
+    }
+    return response.json();
+})
+
+.then(data => {
+
+    allProducts = data.products;
+
+    // Load Categories
+
+    const categories = [...new Set(
+        allProducts.map(product => product.category)
+    )];
+
+    categories.forEach(item => {
+
+        const option = document.createElement("option");
+
+        option.value = item;
+        option.textContent = item;
+
+        category.appendChild(option);
+
+    });
+
+    displayProducts(allProducts);
+
+})
+
+.catch(error => {
+
+    body.innerHTML = "";
+    
+    const status = document.createElement("p");
+    status.id = "status";
+    status.textContent = "Failed to load products. Please try again.";
+
+    body.appendChild(status);
+
+    console.log(error);
+
+});
+
+
+// Display Products
+
+function displayProducts(products) {
+
+    body.innerHTML = "";
+
+    document.getElementById("empty").style.display =
+        products.length === 0 ? "block" : "none";
+
+    if (products.length === 0) {
+        return;
+    }
+
+    products.forEach(product => {
+
+        const container = document.createElement("div");
+
+        container.className = "product-card";
+
+        container.innerHTML = `
+
+            <div class="image-box">
+                <img class="product-image"
+                     src="${product.thumbnail}"
+                     alt="${product.title}">
+            </div>
+
+            <div class="text-container">
+
+                <span class="category">
+                    ${product.category}
+                </span>
+
+                <h2 class="title">
+                    ${product.title}
+                </h2>
+
+                <p class="description">
+                    ${product.description}
+                </p>
+
+                <div class="rating">
+                    ⭐ ${product.rating} / 5
+                </div>
+
+                <div class="price-section">
+
+                    <span class="price">
+                        $${product.price}
+                    </span>
+
+                    <span class="discount">
+                        ${product.discountPercentage.toFixed(1)}% OFF
+                    </span>
+
+                </div>
+
+                <p class="brand">
+                    Brand: ${product.brand || "Generic"}
+                </p>
+
+                <button class="buy-button">
+                    View Product →
+                </button>
+
+            </div>
+
+        `;
+
+        container.querySelector(".buy-button").onclick = function() {
+
+            alert(
+                "Product: " + product.title +
+                "\nPrice: $" + product.price +
+                "\nCategory: " + product.category
+            );
+
+        };
+
+        body.appendChild(container);
+
+    });
+
+}
+
+
+// Search Products
+
+function filterProducts() {
+
+    const searchValue = search.value.toLowerCase().trim();
+
+    const categoryValue = category.value;
+
+    const filtered = allProducts.filter(product => {
+
+        const matchesSearch =
+            product.title.toLowerCase().includes(searchValue) ||
+            product.description.toLowerCase().includes(searchValue) ||
+            product.brand?.toLowerCase().includes(searchValue);
+
+        const matchesCategory =
+            categoryValue === "" ||
+            product.category === categoryValue;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    displayProducts(filtered);
+
+}
+
+
+// Search whenever user types
+
+search.addEventListener("input", filterProducts);
+
+
+// Filter when category changes
+
+category.addEventListener("change", filterProducts);
+
+</script>
+
+</body>
+</html>

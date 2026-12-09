@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Letter Search</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg,#10172e,#203c62);
+    color: white;
+    min-height: 100vh;
+    padding: 35px 6%;
+}
+
+header {
+    text-align: center;
+    margin: 20px 0 35px;
+}
+
+header h1 {
+    color: #50d9ff;
+    font-size: 40px;
+}
+
+header p {
+    color: #c5d5e8;
+    margin-top: 10px;
+}
+
+.search-area {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid #50d9ff;
+    border-radius: 12px;
+    outline: none;
+    font-size: 18px;
+}
+
+.search-area button {
+    display: block;
+    margin: 18px auto;
+    padding: 14px 45px;
+    background: #08bce9;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-area button:hover {
+    background: #087fae;
+    transform: scale(1.05);
+}
+
+#count {
+    text-align: center;
+    color: #50d9ff;
+    margin: 30px 0;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1d2d49;
+    border: 1px solid #3c5679;
+    padding: 24px;
+    border-radius: 15px;
+    animation: show .4s ease;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #50d9ff;
+}
+
+.card h2 {
+    color: #50d9ff;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #73dfff;
+    font-size: 16px;
+    margin: 15px 0 7px;
+}
+
+.card p, .card li {
+    color: #d5dfec;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+.tag {
+    display: inline-block;
+    background: #304968;
+    color: #78ddff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin: 4px;
+    font-size: 12px;
+}
+
+#empty {
+    display: none;
+    text-align: center;
+    color: #ffaaaa;
+    margin: 50px 0;
+}
+
+@keyframes show {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ Smart Skill Search</h1>
+    <p>Search One Letter and Discover All Related Knowledge</p>
+</header>
+
+<div class="search-area">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Enter a letter or word... (Example: J)"
+        autocomplete="off"
+    >
+
+    <button onclick="searchData()">🔍 Search</button>
+
+</div>
+
+<h3 id="count">Explore All Skills</h3>
+
+<div class="results" id="results"></div>
+
+<div id="empty">
+    <h2>No Related Results Found!</h2>
+    <p>Try another letter or keyword.</p>
+</div>
+
+<script>
+
+// Skill information database
+
+const data = [
+
+{
+    name:"Java",
+    intro:"Java is an object-oriented, high-level programming language.",
+    features:["Platform Independent","Object Oriented","Secure","Robust"],
+    concepts:["Classes","Objects","Inheritance","Polymorphism","Encapsulation","Abstraction"],
+    tools:["Eclipse","IntelliJ","NetBeans"],
+    uses:["Banking Applications","Enterprise Software","Web Applications"],
+    related:["JDBC","Hibernate","Spring Boot"]
+},
+
+{
+    name:"JavaScript",
+    intro:"JavaScript is a programming language used to create interactive websites.",
+    features:["Dynamic","Event Driven","Interactive"],
+    concepts:["Variables","Functions","DOM","Events","Promises"],
+    tools:["VS Code","Chrome DevTools"],
+    uses:["Web Development","Interactive Websites"],
+    related:["React","Angular","Node.js"]
+},
+
+{
+    name:"JDBC",
+    intro:"JDBC is a Java API used to connect Java applications with databases.",
+    features:["Database Connectivity","SQL Execution","Data Retrieval"],
+    concepts:["Connection","Statement","ResultSet","PreparedStatement"],
+    tools:["MySQL","Oracle"],
+    uses:["Database Applications","Java Backend"],
+    related:["Java","SQL","MySQL"]
+},
+
+{
+    name:"JSON",
+    intro:"JSON is a lightweight data format used to exchange information between applications.",
+    features:["Lightweight","Readable","Easy Data Exchange"],
+    concepts:["Objects","Arrays","Keys","Values"],
+    tools:["Postman","VS Code"],
+    uses:["REST APIs","Web Applications"],
+    related:["JavaScript","Python","API"]
+},
+
+{
+    name:"jQuery",
+    intro:"jQuery is a JavaScript library that simplifies HTML DOM manipulation and events.",
+    features:["Simple Syntax","DOM Manipulation","Event Handling"],
+    concepts:["Selectors","Events","Effects","AJAX"],
+    tools:["VS Code","Browser"],
+    uses:["Frontend Development","Web Applications"],
+    related:["JavaScript","HTML","CSS"]
+},
+
+{
+    name:"Python",
+    intro:"Python is an easy-to-learn programming language used in AI and automation.",
+    features:["Simple Syntax","Interpreted","Open Source"],
+    concepts:["Variables","Functions","Loops","Lists","OOP"],
+    tools:["PyCharm","VS Code","Jupyter"],
+    uses:["AI","Data Science","Automation"],
+    related:["Machine Learning","Django","Flask"]
+},
+
+{
+    name:"PHP",
+    intro:"PHP is a server-side scripting language used for dynamic web development.",
+    features:["Open Source","Server Side","Database Support"],
+    concepts:["Variables","Functions","Sessions","Forms"],
+    tools:["XAMPP","VS Code"],
+    uses:["Websites","E-commerce","Backend"],
+    related:["MySQL","HTML","CSS"]
+},
+
+{
+    name:"PostgreSQL",
+    intro:"PostgreSQL is an open-source relational database management system.",
+    features:["Reliable","Open Source","Advanced SQL"],
+    concepts:["Tables","Joins","Queries","Indexes"],
+    tools:["pgAdmin","DBeaver"],
+    uses:["Business Applications","Data Management"],
+    related:["SQL","Database"]
+},
+
+{
+    name:"Programming",
+    intro:"Programming is the process of writing instructions that computers execute.",
+    features:["Problem Solving","Logical Thinking","Automation"],
+    concepts:["Algorithms","Variables","Loops","Functions"],
+    tools:["VS Code","Git","Compiler"],
+    uses:["Software Development","Web Applications"],
+    related:["Java","Python","C","C++"]
+},
+
+{
+    name:"HTML",
+    intro:"HTML is the standard markup language for creating web page structure.",
+    features:["Easy Structure","Forms","Tables","Semantic Tags"],
+    concepts:["Headings","Paragraphs","Lists","Forms","Images"],
+    tools:["VS Code","Chrome"],
+    uses:["Web Development","Portfolio Websites"],
+    related:["CSS","JavaScript"]
+},
+
+{
+    name:"Hibernate",
+    intro:"Hibernate is a Java ORM framework used to map Java objects to database tables.",
+    features:["ORM","Database Mapping","Less SQL"],
+    concepts:["Entities","Session","Transactions","HQL"],
+    tools:["Maven","IntelliJ"],
+    uses:["Enterprise Applications","Java Backend"],
+    related:["Java","Spring Boot","JPA"]
+},
+
+{
+    name:"Hadoop",
+    intro:"Hadoop is a framework for distributed storage and processing of large datasets.",
+    features:["Distributed Processing","Scalable","Fault Tolerant"],
+    concepts:["HDFS","MapReduce","YARN"],
+    tools:["Hadoop","Spark"],
+    uses:["Big Data","Data Processing"],
+    related:["Python","Big Data","Java"]
+},
+
+{
+    name:"CSS",
+    intro:"CSS is used to style and design web pages.",
+    features:["Animations","Colors","Responsive Design"],
+    concepts:["Selectors","Flexbox","Grid","Box Model"],
+    tools:["VS Code","CodePen"],
+    uses:["Website Design","User Interfaces"],
+    related:["HTML","JavaScript"]
+},
+
+{
+    name:"C Programming",
+    intro:"C is a procedural programming language used for system-level development.",
+    features:["Structured","Fast","Portable"],
+    concepts:["Pointers","Arrays","Functions","Structures"],
+    tools:["GCC","CodeBlocks"],
+    uses:["Operating Systems","Embedded Systems"],
+    related:["C++","Data Structures"]
+},
+
+{
+    name:"C++",
+    intro:"C++ is a general-purpose programming language supporting object-oriented and procedural programming.",
+    features:["Fast","Object Oriented","Memory Management"],
+    concepts:["Classes","Objects","Pointers","Inheritance"],
+    tools:["Visual Studio","GCC"],
+    uses:["Game Development","System Software"],
+    related:["C","Java","Data Structures"]
+},
+
+{
+    name:"Cloud Computing",
+    intro:"Cloud computing provides computing services such as servers, storage and databases over the internet.",
+    features:["Scalability","Flexibility","Remote Access"],
+    concepts:["IaaS","PaaS","SaaS","Virtualization"],
+    tools:["AWS","Azure","Google Cloud"],
+    uses:["Hosting","Storage","Enterprise Applications"],
+    related:["AWS","DevOps","Networking"]
+},
+
+{
+    name:"Artificial Intelligence",
+    intro:"AI enables machines to perform tasks that normally require human intelligence.",
+    features:["Automation","Reasoning","Learning"],
+    concepts:["Machine Learning","Deep Learning","NLP"],
+    tools:["Python","TensorFlow"],
+    uses:["Chatbots","Healthcare","Robotics"],
+    related:["Python","Machine Learning"]
+},
+
+{
+    name:"Angular",
+    intro:"Angular is a TypeScript-based framework used to build web applications.",
+    features:["Component Based","Data Binding","Routing"],
+    concepts:["Components","Services","Directives","Modules"],
+    tools:["VS Code","Angular CLI"],
+    uses:["Enterprise Websites","Web Applications"],
+    related:["JavaScript","TypeScript","HTML"]
+},
+
+{
+    name:"AWS",
+    intro:"Amazon Web Services is a cloud computing platform providing infrastructure and services.",
+    features:["Scalability","Cloud Storage","Security"],
+    concepts:["EC2","S3","Lambda","IAM"],
+    tools:["AWS Console","CLI"],
+    uses:["Cloud Hosting","Application Deployment"],
+    related:["Cloud Computing","DevOps"]
+},
+
+{
+    name:"Machine Learning",
+    intro:"Machine Learning enables computers to learn patterns from data and make predictions.",
+    features:["Prediction","Pattern Recognition","Automation"],
+    concepts:["Classification","Regression","Clustering"],
+    tools:["Scikit-learn","TensorFlow"],
+    uses:["Fraud Detection","Healthcare","Recommendation Systems"],
+    related:["Python","Artificial Intelligence"]
+}
+
+];
+
+
+// Display results
+
+function display(list) {
+
+    const results = document.getElementById("results");
+
+    results.innerHTML = "";
+
+    list.forEach(item => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+            <h2>📘 ${item.name}</h2>
+
+            <h3>Introduction</h3>
+            <p>${item.intro}</p>
+
+            <h3>Features</h3>
+            <ul>${item.features.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+            <h3>Important Concepts</h3>
+            <ul>${item.concepts.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+            <h3>Tools</h3>
+            <p>${item.tools.map(x=>`<span class="tag">${x}</span>`).join("")}</p>
+
+            <h3>Applications</h3>
+            <ul>${item.uses.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+            <h3>Related Skills</h3>
+            <p>${item.related.map(x=>`<span class="tag">${x}</span>`).join("")}</p>
+        `;
+
+        results.appendChild(card);
+
+    });
+
+    document.getElementById("count").innerText =
+        "Showing " + list.length + " Related Results";
+
+    document.getElementById("empty").style.display =
+        list.length === 0 ? "block" : "none";
+}
+
+
+// Search by first letter or keyword
+
+function searchData() {
+
+    const query = document.getElementById("search")
+        .value.trim().toLowerCase();
+
+    if(query === "") {
+        display(data);
+
+        document.getElementById("count").innerText =
+            "Explore All Skills";
+
+        return;
+    }
+
+    const filtered = data.filter(item => {
+
+        const allWords = [
+            item.name,
+            item.intro,
+            ...item.features,
+            ...item.concepts,
+            ...item.tools,
+            ...item.uses,
+            ...item.related
+        ].join(" ").toLowerCase();
+
+        // Single letter: match skill names starting with that letter
+        if(query.length === 1) {
+            return item.name.toLowerCase().startsWith(query);
+        }
+
+        // Multiple characters: search all skill information
+        return allWords.includes(query);
+
+    });
+
+    display(filtered);
+
+}
+
+
+// LIVE SEARCH: Check every character typed or deleted
+
+document.getElementById("search").addEventListener("input", searchData);
+
+
+// Initially show all information
+
+display(data);
+
+</script>
+
+</body>
+</html>
