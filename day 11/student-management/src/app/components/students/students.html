@@ -1,0 +1,23 @@
+<div class="students-container">
+  <div class="toolbar">
+    <h2>
+      {{ selectedDepartment ? selectedDepartment + ' Department Students' : 'All Students' }}
+      <span class="count">({{ filteredStudents.length }})</span>
+    </h2>
+
+    <div class="filter-pills">
+      <a routerLink="/students" [class.active]="!selectedDepartment">All</a>
+      <a routerLink="/students" [queryParams]="{ department: 'CSE' }" [class.active]="selectedDepartment === 'CSE'">CSE</a>
+      <a routerLink="/students" [queryParams]="{ department: 'ECE' }" [class.active]="selectedDepartment === 'ECE'">ECE</a>
+      <a routerLink="/students" [queryParams]="{ department: 'IT' }" [class.active]="selectedDepartment === 'IT'">IT</a>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    @for (item of filteredStudents; track item.id) {
+      <app-student-card [student]="item"></app-student-card>
+    } @empty {
+      <p class="empty-msg">No students found for this department.</p>
+    }
+  </div>
+</div>

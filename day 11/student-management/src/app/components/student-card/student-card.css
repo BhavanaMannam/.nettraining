@@ -1,0 +1,66 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.1);
+}
+
+.avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  margin-bottom: 14px;
+  border: 2px solid #bae6fd;
+}
+
+.card h3 {
+  color: #0f172a;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.roll {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.dept-badge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.dept-badge.cse { background: #dbeafe; color: #1d4ed8; }
+.dept-badge.ece { background: #fef3c7; color: #b45309; }
+.dept-badge.it  { background: #dcfce7; color: #15803d; }
+
+.details-btn {
+  width: 100%;
+  background-color: #0f172a;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.details-btn:hover {
+  background-color: #0284c7;
+}

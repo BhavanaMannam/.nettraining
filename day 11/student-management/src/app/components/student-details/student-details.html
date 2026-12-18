@@ -1,0 +1,25 @@
+<div class="details-wrapper">
+  @if (student) {
+    <div class="profile-card">
+      <img [src]="student.image" [alt]="student.name" class="profile-img" />
+      <h2>{{ student.name }}</h2>
+      <span class="dept-pill">{{ student.department }} Department</span>
+
+      <div class="info-table">
+        <div class="row"><span>Student ID:</span><strong>{{ student.id }}</strong></div>
+        <div class="row"><span>Roll Number:</span><strong>{{ student.rollNumber }}</strong></div>
+        <div class="row"><span>Academic Year:</span><strong>{{ student.year }}</strong></div>
+        <div class="row"><span>Email:</span><strong>{{ student.email }}</strong></div>
+        <div class="row"><span>CGPA:</span><strong>{{ student.gpa }} / 10.0</strong></div>
+      </div>
+
+      <a routerLink="/students" class="back-btn">&larr; Back to Students</a>
+    </div>
+  } @else {
+    <div class="profile-card">
+      <h2>Student Not Found</h2>
+      <p>No student record matches the requested ID.</p>
+      <a routerLink="/students" class="back-btn">&larr; Return to Directory</a>
+    </div>
+  }
+</div>

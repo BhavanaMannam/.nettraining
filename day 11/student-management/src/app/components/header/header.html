@@ -1,0 +1,11 @@
+<header class="navbar">
+  <div class="brand" routerLink="/home">StudentHub</div>
+  <nav class="nav-links">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <a routerLink="/students" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All Students</a>
+    <a routerLink="/students" [queryParams]="{ department: 'CSE' }">CSE</a>
+    <a routerLink="/students" [queryParams]="{ department: 'ECE' }">ECE</a>
+    <a routerLink="/students" [queryParams]="{ department: 'IT' }">IT</a>
+  </nav>
+</header>

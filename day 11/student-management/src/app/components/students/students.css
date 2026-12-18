@@ -1,0 +1,54 @@
+.students-container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.toolbar h2 {
+  color: #0f172a;
+  font-size: 1.6rem;
+}
+
+.count {
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-pills a {
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.filter-pills a:hover,
+.filter-pills a.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}

@@ -1,0 +1,44 @@
+.about-card {
+  max-width: 760px;
+  margin: 30px auto;
+  background: #ffffff;
+  padding: 36px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.about-card h2 {
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.about-card p {
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.stats-row {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-box {
+  flex: 1;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 1.5rem;
+  color: #0284c7;
+}
+
+.stat-box span {
+  color: #64748b;
+  font-size: 0.9rem;
+}

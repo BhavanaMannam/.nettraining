@@ -1,0 +1,73 @@
+.details-wrapper {
+  max-width: 540px;
+  margin: 24px auto;
+}
+
+.profile-card {
+  background: #ffffff;
+  padding: 36px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+.profile-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  border: 3px solid #38bdf8;
+  margin-bottom: 14px;
+}
+
+.profile-card h2 {
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.dept-pill {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.info-table {
+  text-align: left;
+  border-top: 1px solid #e2e8f0;
+  margin-bottom: 26px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.96rem;
+}
+
+.row span {
+  color: #64748b;
+}
+
+.row strong {
+  color: #0f172a;
+}
+
+.back-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: #0284c7;
+}
