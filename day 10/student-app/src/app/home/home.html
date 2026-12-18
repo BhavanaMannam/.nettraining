@@ -1,11 +1,44 @@
-<main class="home-container">
-  <section class="hero-card">
-    <h1>Welcome to the Student Application</h1>
-    <p class="subtitle">Built with Angular Components</p>
-    <p class="intro">
-      Angular is a TypeScript-based front-end web application framework developed by Google.
-      It uses a component-driven architecture where each part of the user interface is encapsulated
-      into modular, reusable building blocks with its own HTML template, CSS styles, and TypeScript logic.
-    </p>
+<main id="home" class="home-wrapper">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="pill-tag">Angular Fundamentals • Component Architecture</span>
+      <h1>Welcome to the <span class="gradient-text">Student Application</span></h1>
+      <p class="hero-description">
+        Angular is a modern TypeScript-based web framework developed by Google.
+        It empowers developers to build fast, scalable single-page applications
+        using modular, self-contained UI components.
+      </p>
+      <div class="hero-actions">
+        <a href="#features" class="btn-primary">Explore Components</a>
+        <a href="#about" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Cards Section -->
+  <section id="features" class="features-section">
+    <h2>Core Building Blocks</h2>
+    <p class="section-sub">How this application is structured into reusable parts</p>
+
+    <div class="cards-grid">
+      <div class="feature-card">
+        <div class="card-icon red">01</div>
+        <h3>Header Component</h3>
+        <p>Encapsulates top navigation links and branding in a sticky, reusable bar across the app.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon blue">02</div>
+        <h3>Home Component</h3>
+        <p>Presents the main hero banner, Angular introduction, and structured learning cards.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon purple">03</div>
+        <h3>Footer Component</h3>
+        <p>Provides consistent copyright details and quick reference links at the bottom of the page.</p>
+      </div>
+    </div>
   </section>
 </main>

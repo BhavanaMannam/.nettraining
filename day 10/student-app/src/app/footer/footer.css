@@ -1,3 +1,21 @@
-<footer class="app-footer">
-  <p>&copy; 2026 Student Application. All rights reserved.</p>
-</footer>
+.app-footer {
+  background-color: #0f172a;
+  color: #94a3b8;
+  border-top: 1px solid #1e293b;
+  padding: 24px 48px;
+}
+
+.footer-content {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.footer-brand strong {
+  color: #f8fafc;
+}
