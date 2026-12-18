@@ -17,14 +17,13 @@
 }
 
 .avatar {
-  width: 84px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  background: #e0f2fe;
+  object-fit: cover;
   margin-bottom: 14px;
-  border: 2px solid #bae6fd;
+  border: 3px solid #bae6fd;
 }
-
 .card h3 {
   color: #0f172a;
   font-size: 1.15rem;

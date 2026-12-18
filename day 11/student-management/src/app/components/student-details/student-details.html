@@ -1,16 +1,20 @@
 <div class="details-wrapper">
-  @if (student) {
+  @if (isLoading()) {
     <div class="profile-card">
-      <img [src]="student.image" [alt]="student.name" class="profile-img" />
-      <h2>{{ student.name }}</h2>
-      <span class="dept-pill">{{ student.department }} Department</span>
+      <p>Fetching student details...</p>
+    </div>
+  } @else if (student(); as s) {
+    <div class="profile-card">
+      <img [src]="s.image" [alt]="s.name" class="profile-img" />
+      <h2>{{ s.name }}</h2>
+      <span class="dept-pill">{{ s.department }} Department</span>
 
       <div class="info-table">
-        <div class="row"><span>Student ID:</span><strong>{{ student.id }}</strong></div>
-        <div class="row"><span>Roll Number:</span><strong>{{ student.rollNumber }}</strong></div>
-        <div class="row"><span>Academic Year:</span><strong>{{ student.year }}</strong></div>
-        <div class="row"><span>Email:</span><strong>{{ student.email }}</strong></div>
-        <div class="row"><span>CGPA:</span><strong>{{ student.gpa }} / 10.0</strong></div>
+        <div class="row"><span>Student ID:</span><strong>{{ s.id }}</strong></div>
+        <div class="row"><span>Roll Number:</span><strong>{{ s.rollNumber }}</strong></div>
+        <div class="row"><span>Academic Year:</span><strong>{{ s.year }}</strong></div>
+        <div class="row"><span>Email:</span><strong>{{ s.email }}</strong></div>
+        <div class="row"><span>CGPA:</span><strong>{{ s.gpa }} / 10.0</strong></div>
       </div>
 
       <a routerLink="/students" class="back-btn">&larr; Back to Students</a>
