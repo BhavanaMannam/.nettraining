@@ -1,0 +1,113 @@
+<div class="container py-4">
+  <a routerLink="/applications" class="btn btn-outline-secondary btn-sm mb-3">
+    &larr; Back to Applications
+  </a>
+
+  <div *ngIf="!application" class="alert alert-danger">
+    Application not found. It may have been deleted.
+  </div>
+
+  <div *ngIf="application" class="card shadow-sm border-0">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <h4 class="mb-0 fw-bold">{{ application.personalInformation.fullName | uppercase }}</h4>
+        <small class="text-secondary">
+          Application ID: {{ application.id }} • Submitted on {{ application.submittedAt | date:'dd-MM-yyyy' }}
+        </small>
+      </div>
+      <span class="badge bg-primary fs-6">{{ application.professionalInformation.jobRole }}</span>
+    </div>
+
+    <div class="card-body p-4">
+      <!-- Personal & Education -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="border rounded p-3 h-100 bg-light">
+            <h6 class="fw-bold text-primary border-bottom pb-2">Personal Information</h6>
+            <p class="small mb-1"><strong>Email:</strong> {{ application.personalInformation.email }}</p>
+            <p class="small mb-1"><strong>Phone:</strong> +91 {{ application.personalInformation.phoneNumber }}</p>
+            <p class="small mb-1">
+              <strong>Date of Birth:</strong> {{ application.personalInformation.dateOfBirth | date:'dd-MM-yyyy' }}
+            </p>
+            <p class="small mb-1"><strong>Gender:</strong> {{ application.personalInformation.gender }}</p>
+            <p class="small mb-0">
+              <strong>Address:</strong> {{ application.personalInformation.address }},
+              {{ application.personalInformation.city }} - {{ application.personalInformation.pinCode }}
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-3 h-100 bg-light">
+            <h6 class="fw-bold text-primary border-bottom pb-2">Educational &amp; Professional Summary</h6>
+            <p class="small mb-1">
+              <strong>Qualification:</strong> {{ application.educationalInformation.qualification }}
+              ({{ application.educationalInformation.specialization }})
+            </p>
+            <p class="small mb-1"><strong>College:</strong> {{ application.educationalInformation.collegeName }}</p>
+            <p class="small mb-1">
+              <strong>Graduation Year:</strong> {{ application.educationalInformation.graduationYear }} •
+              <strong>Score:</strong> {{ application.educationalInformation.percentage | number:'1.1-2' }}%
+            </p>
+            <p class="small mb-1">
+              <strong>Experience:</strong> {{ application.professionalInformation.experienceType }}
+              <span *ngIf="application.professionalInformation.experienceType === 'Experienced'">
+                ({{ application.professionalInformation.yearsOfExperience }} yrs at
+                {{ application.professionalInformation.previousCompany }}, Notice:
+                {{ application.professionalInformation.noticePeriod }})
+              </span>
+            </p>
+            <p class="small mb-0">
+              <strong>Expected Salary:</strong>
+              {{ application.professionalInformation.expectedSalary | currency:'INR':'symbol':'1.0-0' }} •
+              <strong>Preferred Location:</strong> {{ application.professionalInformation.preferredLocation }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="mb-4">
+        <h6 class="fw-bold text-primary border-bottom pb-2">Technical Skills</h6>
+        <p class="small text-muted mb-2">{{ application.skills | skillsSummary }}</p>
+        <div class="d-flex flex-wrap gap-2">
+          <span
+            *ngFor="let skill of application.skills"
+            class="badge bg-dark px-3 py-2"
+          >
+            {{ skill.skillName }} — <span class="text-warning">{{ skill.proficiencyLevel }}</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Project Details -->
+      <div>
+        <h6 class="fw-bold text-primary border-bottom pb-2">Project Details</h6>
+        <p *ngIf="application.projects.length === 0" class="small text-muted">
+          No projects were attached to this application.
+        </p>
+
+        <div class="row g-3" *ngIf="application.projects.length > 0">
+          <div class="col-md-6" *ngFor="let proj of application.projects">
+            <div class="card h-100 border">
+              <div class="card-body">
+                <h6 class="fw-bold mb-1">{{ proj.projectTitle }}</h6>
+                <p class="small text-primary mb-2">{{ proj.technologiesUsed }}</p>
+                <p class="small text-secondary mb-2">{{ proj.projectDescription }}</p>
+                <a
+                  *ngIf="proj.githubUrl"
+                  [href]="proj.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-outline-dark"
+                >
+                  GitHub Repository
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
