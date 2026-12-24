@@ -1,0 +1,88 @@
+<div class="container">
+  <!-- Booking Confirmation Alert -->
+  <div
+    *ngIf="bookingAlertMessage"
+    class="alert alert-success alert-dismissible fade show"
+    role="alert"
+  >
+    {{ bookingAlertMessage }}
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="bookingAlertMessage = ''"
+    ></button>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="card p-3 mb-4 shadow-sm bg-light">
+    <div class="row g-3 align-items-end">
+      <!-- Language Dropdown (*ngFor) -->
+      <div class="col-12 col-md-4">
+        <label for="languageSelect" class="form-label fw-semibold">Filter by Language</label>
+        <select
+          id="languageSelect"
+          class="form-select"
+          [(ngModel)]="selectedLanguage"
+        >
+          <option *ngFor="let lang of languages" [value]="lang">
+            {{ lang === 'All' ? 'All Languages' : (lang | lowercase) }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Status Filter (*ngFor) -->
+      <div class="col-12 col-md-5">
+        <label class="form-label fw-semibold d-block">Filter by Status</label>
+        <div class="btn-group w-100" role="group">
+          <button
+            type="button"
+            class="btn"
+            *ngFor="let status of statuses"
+            [ngClass]="selectedStatus === status ? 'btn-dark' : 'btn-outline-dark'"
+            (click)="selectedStatus = status"
+          >
+            {{ status }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      <div class="col-12 col-md-3">
+        <button class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- *ngIf Empty State -->
+  <div *ngIf="filteredMovies.length === 0" class="alert alert-warning text-center my-5">
+    <h5 class="mb-1">No Movies Found</h5>
+    <p class="mb-0 small">Try changing the language or status filter to see available shows.</p>
+  </div>
+
+  <!-- Responsive Grid System + *ngFor Movie Cards -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" *ngIf="filteredMovies.length > 0">
+    <div class="col" *ngFor="let movie of filteredMovies">
+      <app-movie-card
+        [movie]="movie"
+        (bookTicket)="handleBookTicket($event)"
+        (inspectMovie)="handleInspectMovie($event)"
+      ></app-movie-card>
+    </div>
+  </div>
+
+  <!-- Built-in json pipe for debugging selected movie -->
+  <div *ngIf="selectedMovieForDebug" class="card mt-5 border-dark">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <span>Selected Movie Debug Info (<code>json</code> pipe)</span>
+      <button class="btn btn-sm btn-outline-light" (click)="selectedMovieForDebug = null">
+        Close
+      </button>
+    </div>
+    <div class="card-body bg-light">
+      <pre class="mb-0 small">{{ selectedMovieForDebug | json }}</pre>
+    </div>
+  </div>
+</div>
