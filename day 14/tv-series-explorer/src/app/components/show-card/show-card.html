@@ -1,0 +1,46 @@
+<div class="card h-100 shadow-sm">
+  <div class="position-relative">
+    <img
+      [src]="show.image?.medium || fallbackImage"
+      class="card-img-top"
+      style="height: 320px; object-fit: cover; object-position: top;"
+      [alt]="show.name"
+      (error)="$any($event.target).src = fallbackImage"
+    />
+    <span
+      class="badge position-absolute top-0 end-0 m-2"
+      [ngClass]="{
+        'bg-success': show.status === 'Running',
+        'bg-secondary': show.status === 'Ended',
+        'bg-warning text-dark': show.status === 'To Be Determined' || show.status === 'In Development'
+      }"
+    >
+      {{ show.status | showStatus }}
+    </span>
+  </div>
+
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title fw-bold mb-1">{{ show.name }}</h5>
+
+    <p class="small text-muted mb-2">
+      <span class="badge bg-light text-dark border me-1">{{ show.language || 'Unknown' }}</span>
+      <span>{{ show.genres | genreFormat }}</span>
+    </p>
+
+    <div class="d-flex justify-content-between align-items-center small mb-2">
+      <span>
+        <strong>Rating:</strong>
+        {{ show.rating?.average !== null ? (show.rating.average | number:'1.1-1') : 'N/A' }}
+        <span class="badge bg-info text-dark ms-1">{{ show.rating?.average | ratingStatus }}</span>
+      </span>
+    </div>
+
+    <p class="small text-secondary mb-3">
+      <strong>Runtime:</strong> {{ show.runtime | runtimeFormat }}
+    </p>
+
+    <a [routerLink]="['/shows', show.id]" class="btn btn-outline-primary mt-auto w-100">
+      View Details
+    </a>
+  </div>
+</div>

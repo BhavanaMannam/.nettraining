@@ -1,0 +1,88 @@
+<div class="container py-4">
+  <a routerLink="/shows" class="btn btn-outline-secondary btn-sm mb-3">
+    &larr; Back to TV Shows
+  </a>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="text-center my-5 py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 text-muted">Loading show details...</p>
+  </div>
+
+  <!-- Error Alert -->
+  <div *ngIf="!isLoading && errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Show Details Card -->
+  <div *ngIf="!isLoading && show" class="card shadow-sm">
+    <div class="row g-0">
+      <div class="col-md-4">
+        <img
+          [src]="show.image?.original || show.image?.medium || fallbackImage"
+          class="img-fluid rounded-start w-100 h-100"
+          style="object-fit: cover; max-height: 550px;"
+          [alt]="show.name"
+          (error)="$any($event.target).src = fallbackImage"
+        />
+      </div>
+
+      <div class="col-md-8">
+        <div class="card-body p-4 d-flex flex-column h-100">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+            <h2 class="card-title fw-bold mb-0">{{ show.name | uppercase }}</h2>
+            <span class="badge bg-primary fs-6">{{ show.status | showStatus }}</span>
+          </div>
+
+          <p class="text-muted mb-3">
+            {{ show.genres | genreFormat }}
+          </p>
+
+          <!-- Description with custom shortDescription pipe -->
+          <p class="card-text text-secondary mb-4">
+            {{ show.summary | shortDescription:600 }}
+          </p>
+
+          <div class="row g-3 mb-4 small">
+            <div class="col-sm-6">
+              <strong>Language:</strong> {{ show.language || 'N/A' }}
+            </div>
+            <div class="col-sm-6">
+              <strong>Runtime:</strong> {{ show.runtime | runtimeFormat }}
+            </div>
+            <div class="col-sm-6">
+              <strong>Premiered Date:</strong>
+              {{ show.premiered ? (show.premiered | date:'dd-MM-yyyy') : 'Not Announced' }}
+            </div>
+            <div class="col-sm-6">
+              <strong>Rating:</strong>
+              {{ show.rating?.average !== null ? (show.rating.average | number:'1.1-1') : 'N/A' }}
+              <span class="badge bg-warning text-dark ms-1">
+                {{ show.rating?.average | ratingStatus }}
+              </span>
+            </div>
+            <div class="col-12">
+              <strong>Official Website:</strong>
+              <ng-container *ngIf="show.officialSite; else noSite">
+                <a [href]="show.officialSite" target="_blank" rel="noopener noreferrer" class="ms-1">
+                  {{ show.officialSite }}
+                </a>
+              </ng-container>
+              <ng-template #noSite>
+                <span class="text-muted ms-1">Not Available</span>
+              </ng-template>
+            </div>
+          </div>
+
+          <div class="mt-auto">
+            <a [routerLink]="['/shows', show.id, 'episodes']" class="btn btn-primary btn-lg">
+              View Episodes
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+      <h2 class="fw-bold mb-0">Episodes Guide</h2>
+      <p class="text-muted small mb-0">Browse episodes by season</p>
+    </div>
+    <a [routerLink]="['/shows', showId]" class="btn btn-outline-secondary">
+      &larr; Back to Show Details
+    </a>
+  </div>
+
+  <!-- Season Filter -->
+  <div *ngIf="!isLoading && !errorMessage && episodes.length > 0" class="card p-3 mb-4 bg-light shadow-sm">
+    <div class="row align-items-center g-2">
+      <div class="col-auto">
+        <label for="seasonSelect" class="col-form-label fw-semibold">Filter by Season:</label>
+      </div>
+      <div class="col-12 col-sm-4 col-md-3">
+        <select id="seasonSelect" class="form-select" [(ngModel)]="selectedSeason">
+          <option value="All">All Seasons ({{ episodes.length }} Episodes)</option>
+          <option *ngFor="let season of seasons" [value]="season">
+            Season {{ season }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="text-center my-5 py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 text-muted">Fetching episodes...</p>
+  </div>
+
+  <!-- Error Alert -->
+  <div *ngIf="!isLoading && errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Empty State -->
+  <div
+    *ngIf="!isLoading && !errorMessage && filteredEpisodes.length === 0"
+    class="alert alert-warning text-center"
+  >
+    No episodes available for the selected season.
+  </div>
+
+  <!-- Episodes Grid -->
+  <div
+    *ngIf="!isLoading && !errorMessage && filteredEpisodes.length > 0"
+    class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
+  >
+    <div class="col" *ngFor="let ep of filteredEpisodes">
+      <div class="card h-100 shadow-sm">
+        <img
+          [src]="ep.image?.medium || fallbackImage"
+          class="card-img-top"
+          style="height: 200px; object-fit: cover;"
+          [alt]="ep.name"
+          (error)="$any($event.target).src = fallbackImage"
+        />
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-dark">
+              S{{ ep.season }} • E{{ ep.number ?? 'Special' }}
+            </span>
+            <span class="small text-muted">
+              {{ ep.runtime | runtimeFormat }}
+            </span>
+          </div>
+
+          <h5 class="card-title fw-bold">{{ ep.name }}</h5>
+
+          <p class="small text-muted mb-2">
+            <strong>Air Date:</strong>
+            {{ ep.airdate ? (ep.airdate | date:'dd-MM-yyyy') : 'TBA' }}
+          </p>
+
+          <p class="card-text small text-secondary mt-auto mb-0">
+            {{ ep.summary | shortDescription:140 }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
