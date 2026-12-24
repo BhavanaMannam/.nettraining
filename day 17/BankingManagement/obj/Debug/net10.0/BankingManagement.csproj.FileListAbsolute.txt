@@ -1,0 +1,15 @@
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\bin\Debug\net10.0\BankingManagement.exe
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\bin\Debug\net10.0\BankingManagement.deps.json
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\bin\Debug\net10.0\BankingManagement.runtimeconfig.json
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\bin\Debug\net10.0\BankingManagement.dll
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\bin\Debug\net10.0\BankingManagement.pdb
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\BankingManagement.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfoInputs.cache
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfo.cs
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\BankingManagement.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\BankingManagement.sourcelink.json
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\BankingManagement.dll
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\refint\BankingManagement.dll
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\BankingManagement.pdb
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\BankingManagement.genruntimeconfig.cache
+C:\Users\ADMIN\Downloads\.nettraining\day 17\BankingManagement\obj\Debug\net10.0\ref\BankingManagement.dll
