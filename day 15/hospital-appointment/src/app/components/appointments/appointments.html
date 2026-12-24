@@ -1,0 +1,58 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h2 class="fw-bold mb-0">Appointment Management</h2>
+
+    <!-- Parent Controls accessing Child via @ViewChild -->
+    <div class="d-flex gap-2">
+      <button
+        type="button"
+        class="btn btn-outline-primary btn-sm"
+        (click)="focusNameFromParent()"
+      >
+        Focus Patient Name
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-danger btn-sm"
+        (click)="clearFormFromParent()"
+      >
+        Clear Appointment Form
+      </button>
+    </div>
+  </div>
+
+  <!-- Feedback Alert -->
+  <div
+    *ngIf="notificationMessage"
+    class="alert alert-dismissible fade show"
+    [ngClass]="notificationType === 'success' ? 'alert-success' : 'alert-danger'"
+    role="alert"
+  >
+    {{ notificationMessage }}
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="notificationMessage = ''"
+    ></button>
+  </div>
+
+  <!-- Summary Cards -->
+  <app-appointment-summary [appointments]="appointments"></app-appointment-summary>
+
+  <!-- Booking Form + Appointment List -->
+  <div class="row g-4">
+    <div class="col-12 col-lg-5">
+      <app-appointment-form
+        (appointmentCreated)="handleAppointmentBooked($event)"
+      ></app-appointment-form>
+    </div>
+
+    <div class="col-12 col-lg-7">
+      <app-appointment-list
+        [appointments]="appointments"
+        (cancelAppointment)="handleCancelAppointment($event)"
+      ></app-appointment-list>
+    </div>
+  </div>
+</div>
