@@ -1,0 +1,236 @@
+
+<h2>Salary:  {{salary|currency:"INR"}}</h2>
+<h2>Name:  {{name|uppercase}}</h2>
+<h2>Name:  {{name|lowercase}}</h2>
+<h2>Day:  {{day|date:"dd-MM-yyyy | hh:mm:ss"}}</h2>
+<h3>Address: {{address|json}} </h3>
+<h3>Skills: {{skills|slice:0:4}} </h3>
+<h3>Name: {{name|slice:0:4}} </h3>
+
+
+
+
+
+<div [ngClass]="{isUser:role=='user',
+                isAdmin:role=='admin',
+                titleStylings:true}">{{"title: "|uppercase}}   {{title|lowercase}}</div>
+
+
+
+<button class="btn btn-outline-primary" (click)="changeStylings()">Click Here</button>
+
+<h1 [ngStyle]="isDisplay?{
+  'display':'block',
+  'text-align':'center',
+  'color':'red' ,
+  'background-color':'green',
+  'font-weight':'bold'
+  }:{
+  'display':'none',
+    'color':'blue',
+  'background-color':'gold',
+  }">employee-list</h1>
+
+
+
+<div class="container p-5">
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="bg-primary-subtle text-center  border border-primary border-5">SlNo</th>
+        <th class="bg-primary-subtle text-center  border border-primary border-5">Name</th>
+        <th class="bg-primary-subtle text-center  border border-primary border-5">workExperience</th>
+        <th class="bg-primary-subtle text-center  border border-primary border-5">Address</th>
+        <th class="bg-primary-subtle text-center  border border-primary border-5">CompanyDetails</th>
+        <th class="bg-primary-subtle text-center  border border-primary border-5">Salary</th>
+        <th class="bg-primary-subtle text-center  border border-primary border-5">View Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (index of allEmployees; track $index) {
+      <tr >
+        @if(index.salary>50000){
+        <td class="border border-black text-center" appHighLight > {{index.empId}}</td>
+        <td class="border border-black text-center" appHighLight> {{index.name}}</td>
+        <td class="border border-black text-center" appHighLight> {{index.workExperience}}</td>
+        <td class="border border-black text-center" appHighLight>
+          @switch (index.address.City) {
+          @case ('Bangalore') {
+          <ol class="list-unstyled">
+            <li class="text-success fw-bold" appHighLight>City: {{index.address.City}}</li>
+            <li class="text-success fw-bold" appHighLight>State: {{index.address.state}}</li>
+            <li class="text-success fw-bold" appHighLight>Country: {{index.address.country}}</li>
+            <li class="text-success fw-bold" appHighLight>PinCode: {{index.address.zipCode}}</li>
+          </ol>
+          }
+
+          @case ("Hyderabad") {
+          <ol class="list-unstyled">
+            <li class="text-warning fw-bold">City: {{index.address.City}}</li>
+            <li class="text-warning fw-bold">State: {{index.address.state}}</li>
+            <li class="text-warning fw-bold">Country: {{index.address.country}}</li>
+            <li class="text-warning fw-bold">PinCode: {{index.address.zipCode}}</li>
+          </ol>
+          }
+          @case ("Mumbai") {
+          <ol class="list-unstyled">
+            <li class="text-secondary-emphasis fw-bold">City: {{index.address.City}}</li>
+            <li class="text-secondary-emphasis fw-bold">State: {{index.address.state}}</li>
+            <li class="text-secondary-emphasis fw-bold">Country: {{index.address.country}}</li>
+            <li class="text-secondary-emphasis fw-bold">PinCode: {{index.address.zipCode}}</li>
+          </ol>
+          }
+          @default {
+          <ol class="list-unstyled">
+            <li class="text-info fw-bold">City: {{index.address.City}}</li>
+            <li class="text-info fw-bold">State: {{index.address.state}}</li>
+            <li class="text-info fw-bold">Country: {{index.address.country}}</li>
+            <li class="text-info fw-bold">PinCode: {{index.address.zipCode}}</li>
+          </ol>
+          }
+
+          }
+        </td>
+        <td class="border border-black text-center">
+          <ol class="list-unstyled">
+            <li>Name: {{index.companyDetails.companyName}}</li>
+            <li>Founder: {{index.companyDetails.founder}}</li>
+            <li>StartedDate: {{index.companyDetails.startedDate}}</li>
+            <li>Address: {{index.companyDetails.address}}</li>
+          </ol>
+        </td>
+        <td class="text-success border border-black text-center fw-bold">
+          {{index.salary|currency:"INR"}}
+        </td>
+        <td class="border border-black text-center">
+          <div class="btn btn-primary">View Profile</div>
+        </td>
+        }
+
+
+        @else if (index.salary>30000&&index.salary<50000) { <td class="border border-black text-center"> {{index.empId}}
+          </td>
+
+          <td class="border border-black text-center"> {{index.name}}</td>
+          <td class="border border-black text-center"> {{index.workExperience}}</td>
+          <td class="border border-black text-center">
+            @switch (index.address.City) {
+            @case ('Bangalore') {
+            <ol class="list-unstyled">
+              <li class="text-success fw-bold">City: {{index.address.City}}</li>
+              <li class="text-success fw-bold">State: {{index.address.state}}</li>
+              <li class="text-success fw-bold">Country: {{index.address.country}}</li>
+              <li class="text-success fw-bold">PinCode: {{index.address.zipCode}}</li>
+            </ol>
+            }
+
+            @case ("Hyderabad") {
+            <ol class="list-unstyled">
+              <li class="text-warning fw-bold">City: {{index.address.City}}</li>
+              <li class="text-warning fw-bold">State: {{index.address.state}}</li>
+              <li class="text-warning fw-bold">Country: {{index.address.country}}</li>
+              <li class="text-warning fw-bold">PinCode: {{index.address.zipCode}}</li>
+            </ol>
+            }
+            @case ("Mumbai") {
+            <ol class="list-unstyled">
+              <li class="text-secondary-emphasis fw-bold">City: {{index.address.City}}</li>
+              <li class="text-secondary-emphasis fw-bold">State: {{index.address.state}}</li>
+              <li class="text-secondary-emphasis fw-bold">Country: {{index.address.country}}</li>
+              <li class="text-secondary-emphasis fw-bold">PinCode: {{index.address.zipCode}}</li>
+            </ol>
+            }
+            @default {
+            <ol class="list-unstyled">
+              <li class="text-info fw-bold">City: {{index.address.City}}</li>
+              <li class="text-info fw-bold">State: {{index.address.state}}</li>
+              <li class="text-info fw-bold">Country: {{index.address.country}}</li>
+              <li class="text-info fw-bold">PinCode: {{index.address.zipCode}}</li>
+            </ol>
+            }
+
+            }
+          </td>
+          <td class="border border-black text-center">
+            <ol class="list-unstyled">
+              <li>Name: {{index.companyDetails.companyName}}</li>
+              <li>Founder: {{index.companyDetails.founder}}</li>
+              <li>StartedDate: {{index.companyDetails.startedDate}}</li>
+              <li>Address: {{index.companyDetails.address}}</li>
+            </ol>
+          </td>
+          <td class="text-warning border border-black text-center fw-bold">
+            {{index.salary|currency:"INR"}}
+          </td>
+          <td class="border border-black text-center">
+            <div class="btn btn-primary">View Profile</div>
+          </td>
+          }
+
+          @else {
+          <td class="border border-black text-center"> {{index.empId}}</td>
+          <td class="border border-black text-center"> {{index.name}}</td>
+          <td class="border border-black text-center"> {{index.workExperience}}</td>
+          <td class="border border-black text-center">
+            @switch (index.address.City) {
+            @case ('Bangalore') {
+            <ol class="list-unstyled">
+              <li class="text-success fw-bold">City: {{index.address.City}}</li>
+              <li class="text-success fw-bold">State: {{index.address.state}}</li>
+              <li class="text-success fw-bold">Country: {{index.address.country}}</li>
+              <li class="text-success fw-bold">PinCode: {{index.address.zipCode}}</li>
+            </ol>
+            }
+
+            @case ("Hyderabad") {
+            <ol class="list-unstyled">
+              <li class="text-warning fw-bold">City: {{index.address.City}}</li>
+              <li class="text-warning fw-bold">State: {{index.address.state}}</li>
+              <li class="text-warning fw-bold">Country: {{index.address.country}}</li>
+              <li class="text-warning fw-bold">PinCode: {{index.address.zipCode}}</li>
+            </ol>
+            }
+            @case ("Mumbai") {
+            <ol class="list-unstyled">
+              <li class="text-secondary-emphasis fw-bold">City: {{index.address.City}}</li>
+              <li class="text-secondary-emphasis fw-bold">State: {{index.address.state}}</li>
+              <li class="text-secondary-emphasis fw-bold">Country: {{index.address.country}}</li>
+              <li class="text-secondary-emphasis fw-bold">PinCode: {{index.address.zipCode}}</li>
+            </ol>
+            }
+            @default {
+            <ol class="list-unstyled">
+              <li class="text-info fw-bold">City: {{index.address.City}}</li>
+              <li class="text-info fw-bold">State: {{index.address.state}}</li>
+              <li class="text-info fw-bold">Country: {{index.address.country}}</li>
+              <li class="text-info fw-bold">PinCode: {{index.address.zipCode}}</li>
+            </ol>
+            }
+
+            }
+          </td>
+          <td class="border border-black text-center">
+            <ol class="list-unstyled">
+              <li>Name: {{index.companyDetails.companyName}}</li>
+              <li>Founder: {{index.companyDetails.founder}}</li>
+              <li>StartedDate: {{index.companyDetails.startedDate}}</li>
+              <li>Address: {{index.companyDetails.address}}</li>
+            </ol>
+          </td>
+          <td class="text-danger border border-black text-center fw-bold">
+            {{index.salary|currency:"INR"}}
+          </td>
+          <td class="border border-black text-center">
+            <div class="btn btn-primary">View Profile</div>
+          </td>
+          }
+
+
+
+
+      </tr>
+      }
+    </tbody>
+  </table>
+
+</div>

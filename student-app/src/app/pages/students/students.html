@@ -1,0 +1,22 @@
+<h1 class="text-center text-danger fw-bold fst-italic ">Student Records</h1>
+
+<div class="row m-5">
+  <div class="col" *ngFor="let student of allStudent">
+    <div class="card" *ngIf="student.result=='Pass'?true:false">
+      <div class="card-header">
+        <img [src]="student.profilePic" alt="">
+      </div>
+      <div class="card-body">
+        <h3>Name :{{student.name}}</h3>
+        <h3>Email: {{student.email}}</h3>
+        <h3>PhoneNo: {{student.phoneNo}}</h3>
+        <h3>Address: {{student.address}}</h3>
+        <h3 class="text-danger">Result : {{student.result}}</h3>
+      </div>
+      <div class="card-footer d-flex justify-content-center align-items-center">
+        <button class="btn btn-warning">Edit</button>
+        <button class="btn btn-danger mx-2">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
