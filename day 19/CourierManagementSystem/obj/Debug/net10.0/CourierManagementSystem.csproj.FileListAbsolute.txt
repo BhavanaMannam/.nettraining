@@ -1,0 +1,15 @@
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.AssemblyInfoInputs.cache
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.AssemblyInfo.cs
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.sourcelink.json
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.exe
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.deps.json
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.runtimeconfig.json
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.dll
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.pdb
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.dll
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\refint\CourierManagementSystem.dll
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.pdb
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.genruntimeconfig.cache
+C:\Users\ADMIN\Downloads\.nettraining\day 19\CourierManagementSystem\obj\Debug\net10.0\ref\CourierManagementSystem.dll
